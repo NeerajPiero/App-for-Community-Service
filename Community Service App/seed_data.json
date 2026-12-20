@@ -1,0 +1,731 @@
+{
+  "society": {
+    "name": "Emerald Heights Residency",
+    "totalFlats": 240,
+    "president": "Dr. Arvind Menon (Flat A-701)",
+    "vicePresident": "Mrs. Shobha Roy (Flat B-402)",
+    "societyLocation": {
+      "lat": 12.9716,
+      "lng": 77.5946
+    },
+    "helpline": "+91 98765 43210"
+  },
+  "services": [
+    {
+      "id": "cleaner",
+      "name": "Cleaner & Housekeeping",
+      "shortName": "Cleaner",
+      "icon": "🧹",
+      "color": "#3b82f6",
+      "badge": "Top Rated",
+      "desc": "Full home deep cleaning, kitchen, bathroom, and sanitization services.",
+      "basePrice": 299,
+      "problems": [
+        {
+          "id": "deep_clean",
+          "title": "Full Home Deep Cleaning",
+          "desc": "Comprehensive floor scrubbing, dust removal, and balcony cleanup.",
+          "estTime": "3-4 hrs",
+          "estCost": "₹899 - ₹1,499"
+        },
+        {
+          "id": "kitchen_clean",
+          "title": "Kitchen Degreasing & Chimney",
+          "desc": "Heavy grease removal, stove restoration, tile polishing.",
+          "estTime": "1.5-2 hrs",
+          "estCost": "₹499 - ₹799"
+        },
+        {
+          "id": "bathroom_clean",
+          "title": "Bathroom & Tile Descaling",
+          "desc": "Limescale removal, toilet sanitization, acid-free tile buffing.",
+          "estTime": "1 hr",
+          "estCost": "₹349 - ₹599"
+        },
+        {
+          "id": "sofa_carpet",
+          "title": "Sofa & Carpet Shampooing",
+          "desc": "Deep fabric vacuuming, steam sterilization, and stain treatment.",
+          "estTime": "2 hrs",
+          "estCost": "₹599 - ₹999"
+        },
+        {
+          "id": "move_in_clean",
+          "title": "Move-In / Move-Out Cleaning",
+          "desc": "Empty flat sanitization, window glass cleaning, closet wiping.",
+          "estTime": "4-5 hrs",
+          "estCost": "₹1,299 - ₹2,199"
+        },
+        {
+          "id": "other_clean",
+          "title": "Other Cleaning Requirement",
+          "desc": "Custom housekeeping tasks as specified by the resident.",
+          "estTime": "Variable",
+          "estCost": "Custom Quote"
+        }
+      ]
+    },
+    {
+      "id": "plumbing",
+      "name": "Plumbing Services",
+      "shortName": "Plumbing",
+      "icon": "🔧",
+      "color": "#0284c7",
+      "badge": "24/7 Available",
+      "desc": "Tap leakages, pipe burst, geyser connection, blockage & drainage.",
+      "basePrice": 199,
+      "problems": [
+        {
+          "id": "tap_leak",
+          "title": "Tap & Pipe Leakage Repair",
+          "desc": "Fix dripping taps, loose washers, fractured PVC pipes.",
+          "estTime": "30-45 mins",
+          "estCost": "₹199 - ₹399"
+        },
+        {
+          "id": "toilet_repair",
+          "title": "Toilet Flush & Cistern Repair",
+          "desc": "Flush tank valve replacement, siphon fix, commode sealing.",
+          "estTime": "45-60 mins",
+          "estCost": "₹299 - ₹499"
+        },
+        {
+          "id": "drain_clog",
+          "title": "Blocked Sink / Severe Drainage Clog",
+          "desc": "High-pressure drain unblocking, trap cleaning, debris removal.",
+          "estTime": "45 mins",
+          "estCost": "₹249 - ₹449"
+        },
+        {
+          "id": "geyser_pipe",
+          "title": "Geyser / Water Heater Connections",
+          "desc": "Inlet-outlet flexible hose installation, pressure valve fix.",
+          "estTime": "45 mins",
+          "estCost": "₹299 - ₹549"
+        },
+        {
+          "id": "pipe_burst",
+          "title": "Emergency Main Pipe Burst",
+          "desc": "Immediate water cutoff and rapid pipe fusion welding.",
+          "estTime": "1-2 hrs",
+          "estCost": "₹499 - ₹899"
+        },
+        {
+          "id": "other_plumb",
+          "title": "Other Plumbing Problem",
+          "desc": "Custom bathroom, kitchen, or terrace plumbing assistance.",
+          "estTime": "Variable",
+          "estCost": "Custom Quote"
+        }
+      ]
+    },
+    {
+      "id": "electrician",
+      "name": "Electrician & Wiring",
+      "shortName": "Electrician",
+      "icon": "⚡",
+      "color": "#eab308",
+      "badge": "Safety Certified",
+      "desc": "Short circuits, MCB tripping, fan repair, switchboard replacement.",
+      "basePrice": 199,
+      "problems": [
+        {
+          "id": "mcb_trip",
+          "title": "MCB Tripping / Short Circuit",
+          "desc": "Diagnostic testing, fuse box troubleshooting, load balancing.",
+          "estTime": "30-60 mins",
+          "estCost": "₹299 - ₹599"
+        },
+        {
+          "id": "fan_light",
+          "title": "Ceiling Fan / Light Fixture Repair",
+          "desc": "Capacitor replacement, bearing lubrication, LED panel repair.",
+          "estTime": "30-45 mins",
+          "estCost": "₹149 - ₹299"
+        },
+        {
+          "id": "switchboard",
+          "title": "Switchboard & Socket Replacement",
+          "desc": "Burnt switch replacement, modular socket upgrade, earthing check.",
+          "estTime": "30 mins",
+          "estCost": "₹199 - ₹349"
+        },
+        {
+          "id": "inverter",
+          "title": "Inverter & Battery Wiring",
+          "desc": "Backup power diagnostics, battery terminal cleanup, inverter setup.",
+          "estTime": "1 hr",
+          "estCost": "₹399 - ₹699"
+        },
+        {
+          "id": "appliance_wire",
+          "title": "AC / Microwave Power Point Setup",
+          "desc": "Heavy 16A/25A power cable routing with safety isolator switch.",
+          "estTime": "1-2 hrs",
+          "estCost": "₹349 - ₹649"
+        },
+        {
+          "id": "other_elec",
+          "title": "Other Electrical Issue",
+          "desc": "Custom wiring, chandelier hanging, or voltage fluctuation fix.",
+          "estTime": "Variable",
+          "estCost": "Custom Quote"
+        }
+      ]
+    },
+    {
+      "id": "gardener",
+      "name": "Gardener & Plant Care",
+      "shortName": "Gardener",
+      "icon": "🌳",
+      "color": "#16a34a",
+      "badge": "Eco Friendly",
+      "desc": "Balcony garden maintenance, lawn mowing, plant repotting & pruning.",
+      "basePrice": 249,
+      "problems": [
+        {
+          "id": "balcony_garden",
+          "title": "Balcony Garden Maintenance",
+          "desc": "Trimming withered leaves, aerating soil, plant arrangement.",
+          "estTime": "1-1.5 hrs",
+          "estCost": "₹299 - ₹499"
+        },
+        {
+          "id": "repotting",
+          "title": "Potting & Soil Enrichment",
+          "desc": "Transferring plants to larger pots, vermicompost & nutrient mix.",
+          "estTime": "1 hr",
+          "estCost": "₹249 - ₹450"
+        },
+        {
+          "id": "pest_plant",
+          "title": "Plant Pest & Fungus Treatment",
+          "desc": "Organic neem oil spraying, mealybug eradication, leaf recovery.",
+          "estTime": "45 mins",
+          "estCost": "₹299 - ₹499"
+        },
+        {
+          "id": "lawn_mow",
+          "title": "Lawn Mowing & Hedge Shaping",
+          "desc": "Grass leveling, edge trimming, hedge artistic styling.",
+          "estTime": "2 hrs",
+          "estCost": "₹499 - ₹899"
+        },
+        {
+          "id": "drip_irrigation",
+          "title": "Balcony Drip Irrigation Setup",
+          "desc": "Automated timer-based micro watering tube installation.",
+          "estTime": "2-3 hrs",
+          "estCost": "₹699 - ₹1,199"
+        },
+        {
+          "id": "other_garden",
+          "title": "Other Gardening Work",
+          "desc": "Indoor bonsai care, terrace garden design, or plant sourcing.",
+          "estTime": "Variable",
+          "estCost": "Custom Quote"
+        }
+      ]
+    },
+    {
+      "id": "pharmaceutical",
+      "name": "Pharmaceutical & Pharmacy Shop",
+      "shortName": "Pharmacy",
+      "icon": "💊",
+      "color": "#ec4899",
+      "badge": "Express 15-Min Delivery",
+      "desc": "Prescription medication, first aid, chronic refills, and health testing kits.",
+      "basePrice": 99,
+      "problems": [
+        {
+          "id": "urgent_meds",
+          "title": "Urgent Prescription Medicine Delivery",
+          "desc": "Deliver verified prescription medicines directly to your flat door.",
+          "estTime": "15-20 mins",
+          "estCost": "Bill Value + ₹49"
+        },
+        {
+          "id": "first_aid",
+          "title": "Emergency First Aid & Wound Kit",
+          "desc": "Bandages, antiseptic Betadine, burn cream, painkillers, gauze.",
+          "estTime": "10-15 mins",
+          "estCost": "₹199 - ₹399"
+        },
+        {
+          "id": "bp_sugar",
+          "title": "At-Home BP & Blood Glucose Check",
+          "desc": "Trained pharmacist visits for vital parameters check.",
+          "estTime": "15 mins",
+          "estCost": "₹99 - ₹149"
+        },
+        {
+          "id": "chronic_refill",
+          "title": "Monthly Chronic Disease Medicine Refill",
+          "desc": "Scheduled monthly supplies for Diabetes, Thyroid, Hypertension.",
+          "estTime": "Same Day",
+          "estCost": "Bill Value (10% Off)"
+        },
+        {
+          "id": "medical_devices",
+          "title": "Nebulizer / Oximeter / Steam Inhaler",
+          "desc": "Immediate delivery or rental of respiratory and wellness gear.",
+          "estTime": "20-30 mins",
+          "estCost": "₹299 - ₹799"
+        },
+        {
+          "id": "other_pharmacy",
+          "title": "Other OTC & Healthcare Essentials",
+          "desc": "Baby care, hygiene supplies, vitamins, oral rehydration salts.",
+          "estTime": "15-30 mins",
+          "estCost": "Bill Value"
+        }
+      ]
+    },
+    {
+      "id": "painter",
+      "name": "Painter & Wall Care",
+      "shortName": "Painter",
+      "icon": "🎨",
+      "color": "#8b5cf6",
+      "badge": "Royal Finish",
+      "desc": "Touch-up painting, waterproof coating, texture walls, and door polish.",
+      "basePrice": 349,
+      "problems": [
+        {
+          "id": "patch_work",
+          "title": "Touch-Up & Damp Patch Repair",
+          "desc": "Scraping flaking paint, putty fill, sanding, color matching.",
+          "estTime": "1-2 hrs",
+          "estCost": "₹399 - ₹799"
+        },
+        {
+          "id": "single_room",
+          "title": "Single Room / Accent Wall Painting",
+          "desc": "Two coats premium emulsion with high-sheen or matte finish.",
+          "estTime": "1 Day",
+          "estCost": "₹1,499 - ₹2,999"
+        },
+        {
+          "id": "waterproofing",
+          "title": "Balcony & Wall Waterproofing Coat",
+          "desc": "Elastomeric primer + moisture barrier coat application.",
+          "estTime": "3-4 hrs",
+          "estCost": "₹899 - ₹1,799"
+        },
+        {
+          "id": "door_polish",
+          "title": "Main Door Teak Wood Polish / Varnish",
+          "desc": "PU polish, melamyne coating, scratch buffing for wood doors.",
+          "estTime": "3-4 hrs",
+          "estCost": "₹699 - ₹1,299"
+        },
+        {
+          "id": "full_flat",
+          "title": "Full Apartment Repainting (2BHK/3BHK)",
+          "desc": "Complete end-to-end masking, putty, primer, and double coat painting.",
+          "estTime": "3-4 Days",
+          "estCost": "₹8,999 - ₹18,999"
+        },
+        {
+          "id": "other_paint",
+          "title": "Other Painting / Stencil Work",
+          "desc": "Custom geometric patterns, stencil art, or grill enamel paint.",
+          "estTime": "Variable",
+          "estCost": "Custom Quote"
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "w_plumb_1",
+      "name": "Ramesh Sharma",
+      "phone": "+91 98450 11223",
+      "domain": "plumbing",
+      "domainName": "Plumbing",
+      "avatar": "👨‍🔧",
+      "experience": 9,
+      "rating": 4.9,
+      "reviewsCount": 142,
+      "hourlyRate": 250,
+      "bio": "Certified Master Plumber with 9+ years experience in high-rise societies. Specialist in leak detection and geyser fitting.",
+      "certifications": [
+        "Govt. ITI Certified",
+        "Society Verified Gold Badge"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.9722,
+        "lng": 77.5955
+      },
+      "distanceKm": 0.3,
+      "etaMins": 4
+    },
+    {
+      "id": "w_plumb_2",
+      "name": "Vikram Patil",
+      "phone": "+91 97310 99887",
+      "domain": "plumbing",
+      "domainName": "Plumbing",
+      "avatar": "🧑‍🔧",
+      "experience": 5,
+      "rating": 4.7,
+      "reviewsCount": 88,
+      "hourlyRate": 200,
+      "bio": "Quick-response plumber for drainage blockage, tap replacements, and bathroom cisterns.",
+      "certifications": [
+        "Skill India Certified"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.9705,
+        "lng": 77.593
+      },
+      "distanceKm": 0.7,
+      "etaMins": 8
+    },
+    {
+      "id": "w_elec_1",
+      "name": "Karthik Subramanian",
+      "phone": "+91 99002 33445",
+      "domain": "electrician",
+      "domainName": "Electrician",
+      "avatar": "⚡",
+      "experience": 11,
+      "rating": 4.95,
+      "reviewsCount": 210,
+      "hourlyRate": 300,
+      "bio": "Licensed Class-A Electrical Contractor. Specializes in short-circuit emergencies, DB panels, and smart switches.",
+      "certifications": [
+        "Licensed Electrical Supervisor",
+        "Govt. Grade-A Wireman"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.9719,
+        "lng": 77.594
+      },
+      "distanceKm": 0.2,
+      "etaMins": 3
+    },
+    {
+      "id": "w_elec_2",
+      "name": "Mohammad Asif",
+      "phone": "+91 98860 55667",
+      "domain": "electrician",
+      "domainName": "Electrician",
+      "avatar": "👨‍💻",
+      "experience": 6,
+      "rating": 4.8,
+      "reviewsCount": 95,
+      "hourlyRate": 220,
+      "bio": "Expert in fan rewindings, chandelier installations, appliance wiring, and earthing issues.",
+      "certifications": [
+        "Skill India Electrician"
+      ],
+      "isOnline": true,
+      "status": "busy",
+      "coords": {
+        "lat": 12.974,
+        "lng": 77.597
+      },
+      "distanceKm": 1.1,
+      "etaMins": 12
+    },
+    {
+      "id": "w_clean_1",
+      "name": "Sunita Bai & Team",
+      "phone": "+91 94480 77889",
+      "domain": "cleaner",
+      "domainName": "Cleaner",
+      "avatar": "🧹",
+      "experience": 8,
+      "rating": 4.85,
+      "reviewsCount": 165,
+      "hourlyRate": 350,
+      "bio": "Professional deep cleaning team with mechanized floor scrubbers and eco-friendly cleaning solutions.",
+      "certifications": [
+        "Society Certified Housekeeping Lead"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.9712,
+        "lng": 77.595
+      },
+      "distanceKm": 0.4,
+      "etaMins": 6
+    },
+    {
+      "id": "w_clean_2",
+      "name": "Lakshmi Narayana",
+      "phone": "+91 96110 44332",
+      "domain": "cleaner",
+      "domainName": "Cleaner",
+      "avatar": "👩‍🌾",
+      "experience": 4,
+      "rating": 4.65,
+      "reviewsCount": 52,
+      "hourlyRate": 250,
+      "bio": "Specialist in kitchen degreasing, bathroom descaling, and balcony wash downs.",
+      "certifications": [
+        "Verified Resident Partner"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.973,
+        "lng": 77.5935
+      },
+      "distanceKm": 0.8,
+      "etaMins": 9
+    },
+    {
+      "id": "w_gard_1",
+      "name": "Manjunath Gowda",
+      "phone": "+91 98440 22114",
+      "domain": "gardener",
+      "domainName": "Gardener",
+      "avatar": "🌿",
+      "experience": 12,
+      "rating": 4.92,
+      "reviewsCount": 130,
+      "hourlyRate": 280,
+      "bio": "Horticulture specialist with 12 years tending to community lawns, bonsai care, and terrace organic gardens.",
+      "certifications": [
+        "Botanical Society Certified Gardener"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.971,
+        "lng": 77.5942
+      },
+      "distanceKm": 0.3,
+      "etaMins": 5
+    },
+    {
+      "id": "w_pharm_1",
+      "name": "Apollo Community Meds (Rajan)",
+      "phone": "+91 98800 66778",
+      "domain": "pharmaceutical",
+      "domainName": "Pharmacy",
+      "avatar": "💊",
+      "experience": 10,
+      "rating": 4.98,
+      "reviewsCount": 310,
+      "hourlyRate": 100,
+      "bio": "On-campus licensed pharmacist. 15-minute doorstep delivery of prescription medicines & emergency first-aid supplies.",
+      "certifications": [
+        "B.Pharm Registered",
+        "Drug License Certified"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.9715,
+        "lng": 77.5948
+      },
+      "distanceKm": 0.15,
+      "etaMins": 2
+    },
+    {
+      "id": "w_paint_1",
+      "name": "Devendra Singh (Royal Finishes)",
+      "phone": "+91 97400 88990",
+      "domain": "painter",
+      "domainName": "Painter",
+      "avatar": "🎨",
+      "experience": 14,
+      "rating": 4.88,
+      "reviewsCount": 175,
+      "hourlyRate": 350,
+      "bio": "Expert in Asian Paints texture coats, waterproofing, PU wood polishing, and crack patching.",
+      "certifications": [
+        "Master Painter Certified",
+        "Asian Paints Trained Pro"
+      ],
+      "isOnline": true,
+      "status": "available",
+      "coords": {
+        "lat": 12.9725,
+        "lng": 77.596
+      },
+      "distanceKm": 0.5,
+      "etaMins": 7
+    }
+  ],
+  "initialRequests": [
+    {
+      "id": "REQ-8491",
+      "residentName": "Pooja Hegde",
+      "contactNumber": "+91 98450 77123",
+      "email": "pooja.hegde@emerald.in",
+      "flatNo": "Tower A - 302",
+      "address": "Emerald Heights, 3rd Floor, Tower A",
+      "serviceId": "plumbing",
+      "serviceName": "Plumbing Services",
+      "problemTitle": "Tap & Pipe Leakage Repair",
+      "problemDescription": "The kitchen mixer tap under the granite counter has a high pressure leak flooding the bottom cabinet.",
+      "urgency": "urgent",
+      "status": "completed",
+      "workerId": "w_plumb_1",
+      "workerName": "Ramesh Sharma",
+      "workerAvatar": "👨‍🔧",
+      "workerPhone": "+91 98450 11223",
+      "createdAt": "2026-09-02T10:15:00Z",
+      "completedAt": "2026-09-02T11:45:00Z",
+      "rating": 5,
+      "feedback": "Ramesh arrived within 10 minutes, replaced the Teflon washer and solved the issue cleanly. Outstanding service!",
+      "tags": [
+        "Punctual",
+        "Expert Fix",
+        "Neat & Clean"
+      ],
+      "invoice": {
+        "baseCost": 250,
+        "materialsCost": 120,
+        "materialsDesc": "Replacement Brass Washer & Teflon Tape",
+        "societySubsidy": -50,
+        "tax": 32,
+        "total": 352,
+        "paymentStatus": "paid",
+        "paymentMethod": "UPI (Google Pay)",
+        "transactionId": "UPI/260902/89410294"
+      }
+    },
+    {
+      "id": "REQ-8492",
+      "residentName": "Anil Kulkarni",
+      "contactNumber": "+91 97410 88234",
+      "email": "anil.kulkarni@emerald.in",
+      "flatNo": "Tower B - 604",
+      "address": "Emerald Heights, 6th Floor, Tower B",
+      "serviceId": "electrician",
+      "serviceName": "Electrician & Wiring",
+      "problemTitle": "MCB Tripping / Short Circuit",
+      "problemDescription": "Whenever we turn on the AC in master bedroom, the main MCB trips with a burning smell from the board.",
+      "urgency": "emergency",
+      "status": "in_progress",
+      "workerId": "w_elec_1",
+      "workerName": "Karthik Subramanian",
+      "workerAvatar": "⚡",
+      "workerPhone": "+91 99002 33445",
+      "createdAt": "2026-09-02T16:20:00Z",
+      "completedAt": null,
+      "rating": null,
+      "feedback": null,
+      "tags": [],
+      "invoice": {
+        "baseCost": 300,
+        "materialsCost": 280,
+        "materialsDesc": "32A C-Curve MCB Isolator",
+        "societySubsidy": -50,
+        "tax": 48,
+        "total": 578,
+        "paymentStatus": "pending",
+        "paymentMethod": null,
+        "transactionId": null
+      }
+    },
+    {
+      "id": "REQ-8493",
+      "residentName": "Deepak Chopra",
+      "contactNumber": "+91 99800 11990",
+      "email": "deepak.c@emerald.in",
+      "flatNo": "Tower C - 105",
+      "address": "Emerald Heights, 1st Floor, Tower C",
+      "serviceId": "gardener",
+      "serviceName": "Gardener & Plant Care",
+      "problemTitle": "Balcony Garden Maintenance",
+      "problemDescription": "Need pruning for bougainvillea creepers and fertilizer replenishment for 14 potted plants.",
+      "urgency": "normal",
+      "status": "accepted",
+      "workerId": "w_gard_1",
+      "workerName": "Manjunath Gowda",
+      "workerAvatar": "🌿",
+      "workerPhone": "+91 98440 22114",
+      "createdAt": "2026-09-02T14:00:00Z",
+      "completedAt": null,
+      "rating": null,
+      "feedback": null,
+      "tags": [],
+      "invoice": {
+        "baseCost": 280,
+        "materialsCost": 150,
+        "materialsDesc": "Organic Vermicompost 5kg",
+        "societySubsidy": 0,
+        "tax": 38,
+        "total": 468,
+        "paymentStatus": "pending",
+        "paymentMethod": null,
+        "transactionId": null
+      }
+    },
+    {
+      "id": "REQ-8494",
+      "residentName": "Meenakshi Sundaram",
+      "contactNumber": "+91 96110 55432",
+      "email": "meena.s@emerald.in",
+      "flatNo": "Tower A - 101",
+      "address": "Emerald Heights, Ground Floor, Tower A",
+      "serviceId": "pharmaceutical",
+      "serviceName": "Pharmaceutical Shop",
+      "problemTitle": "Emergency First Aid & Wound Kit",
+      "problemDescription": "Elderly resident had a minor slip in the bathroom. Need antiseptic lotion, sterile gauze, band-aids and pain reliever gel immediately.",
+      "urgency": "emergency",
+      "status": "completed",
+      "workerId": "w_pharm_1",
+      "workerName": "Apollo Community Meds (Rajan)",
+      "workerAvatar": "💊",
+      "workerPhone": "+91 98800 66778",
+      "createdAt": "2026-09-02T08:30:00Z",
+      "completedAt": "2026-09-02T08:45:00Z",
+      "rating": 5,
+      "feedback": "Rajan rushed within 8 minutes with the entire kit and even helped sanitize the knee graze. True lifesaver for our society!",
+      "tags": [
+        "Lifesaver",
+        "Lightning Fast",
+        "Courteous"
+      ],
+      "invoice": {
+        "baseCost": 99,
+        "materialsCost": 290,
+        "materialsDesc": "Betadine 100ml, Micropore Tape, Volini Gel, Sterile Gauze",
+        "societySubsidy": -50,
+        "tax": 30,
+        "total": 369,
+        "paymentStatus": "paid",
+        "paymentMethod": "UPI (Paytm)",
+        "transactionId": "UPI/260902/10398412"
+      }
+    }
+  ],
+  "defaultResidents": [
+    {
+      "username": "pooja_a302",
+      "password": "password123",
+      "name": "Pooja Hegde",
+      "phone": "+91 98450 77123",
+      "email": "pooja.hegde@emerald.in",
+      "flatNo": "Tower A - 302",
+      "address": "Emerald Heights, 3rd Floor, Tower A, Bangalore",
+      "isVerified": true,
+      "createdAt": "2026-08-15"
+    },
+    {
+      "username": "neeraj_c504",
+      "password": "password123",
+      "name": "Neeraj Kumar",
+      "phone": "+91 98765 00001",
+      "email": "neeraj.k@emerald.in",
+      "flatNo": "Tower C - 504",
+      "address": "Emerald Heights, 5th Floor, Tower C, Bangalore",
+      "isVerified": true,
+      "createdAt": "2026-09-01"
+    }
+  ]
+}

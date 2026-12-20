@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerald Heights - Community Services & Emergency Portal</title>
+
+    <!-- Leaflet CSS for Emergency Navigation Radar Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Top Master Switcher Bar (Quickly test Resident, Worker, and Admin President views) -->
+    <header class="role-bar">
+        <div class="role-bar-brand">
+            <span class="logo-badge">EMERALD</span>
+            <span>Community Portal</span>
+        </div>
+
+        <div class="role-bar-switcher">
+            <button class="role-btn active" data-role="resident" onclick="window.AppEngine.switchRole('resident')">
+                🏠 Resident
+            </button>
+            <button class="role-btn" data-role="worker" onclick="window.AppEngine.switchRole('worker')">
+                👷 Worker Pro
+            </button>
+            <button class="role-btn" data-role="admin" onclick="window.AppEngine.switchRole('admin')">
+                🏛️ President (Admin)
+            </button>
+        </div>
+
+        <div class="role-user-pill" id="roleUserPill">
+            <!-- Rendered by script.js -->
+        </div>
+    </header>
+
+    <div id="serverBanner" class="server-banner" style="display:none;"></div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Application Container -->
+    <main class="app-container">
+
+        <!-- ===================================================================
+             VIEW: RESIDENT HOME
+             =================================================================== -->
+        <section class="view-panel active" id="view-home">
+
+            <!-- Resident Header -->
+            <div class="app-header">
+                <div>
+                    <div class="welcome-sub">
+                        <span>Welcome Home</span>
+                        <span class="user-flat-badge" id="homeResidentFlat">Tower A - 302</span>
+                    </div>
+                    <h1 class="welcome-title">Hello, <span id="homeResidentName">Resident</span> 👋</h1>
+                </div>
+
+                <button class="header-action-btn" onclick="window.AppEngine.openAuthModal()" title="Account & Login">
+                    👤
+                </button>
+            </div>
+
+            <!-- Global Search Bar -->
+            <div class="search-bar">
+                <span style="font-size: 18px; color: var(--text-muted);">🔍</span>
+                <input type="text" id="globalSearchInput" placeholder="Search for plumber, cleaner, electrician, painter...">
+            </div>
+
+            <!-- Emergency SOS Highlight Card -->
+            <div class="emergency-card" onclick="window.AppEngine.openEmergencyRadar()">
+                <div class="emergency-card-info">
+                    <div class="emergency-tag">
+                        <div class="emergency-pulse-dot"></div>
+                        <span>RAPID SOS RADAR</span>
+                    </div>
+                    <h2>Emergency Assistance?</h2>
+                    <p>Tap to locate the nearest available on-duty electrician, plumber or pharmacist.</p>
+                </div>
+
+                <button class="emergency-sos-btn" onclick="event.stopPropagation(); window.AppEngine.openEmergencyRadar();">
+                    <span style="font-size: 20px;">🚨</span>
+                    <span>SOS NAV</span>
+                </button>
+            </div>
+
+            <div class="join-banner" id="joinBanner">
+                <div><strong>Are you a plumber, electrician, cleaner...?</strong><br>
+                <span>Apply to work with Emerald Heights residents.</span></div>
+                <button class="btn-secondary" onclick="window.AppEngine.openAuthModal('step-worker-apply')">Apply for Work</button>
+            </div>
+
+            <!-- Services Section -->
+            <div class="section-header">
+                <h2>Community Services</h2>
+                <span class="section-link" onclick="window.AppEngine.showView('view-home')">6 Available</span>
+            </div>
+
+            <div class="services-grid" id="servicesGrid">
+                <!-- Injected dynamically via script.js -->
+            </div>
+
+            <!-- Recent Requests & History -->
+            <div class="section-header">
+                <h2>Recent Requests & Status</h2>
+                <span class="section-link" onclick="window.AppEngine.openAuthModal()">My Account</span>
+            </div>
+
+            <div class="bookings-list" id="recentBookingsList">
+                <!-- Injected dynamically via script.js -->
+            </div>
+
+            <!-- Community Info Footer -->
+            <div style="background: white; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-top: 20px; font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong style="color: var(--text-main);">Emerald Heights Society</strong><br>
+                    President: Dr. Arvind Menon • 24/7 Gate Hotline: +91 98765 43210
+                </div>
+                <button class="btn-secondary" style="padding: 6px 12px; font-size: 11px;" onclick="window.AppEngine.openAuthModal('step-login')">
+                    Staff Login
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================================
+             VIEW: SERVICE DETAIL (PROBLEM PRESETS PICKER)
+             =================================================================== -->
+        <section class="view-panel" id="view-service-detail">
+
+            <div class="back-header">
+                <button class="back-circle-btn" onclick="window.AppEngine.showView('view-home')">
+                    ←
+                </button>
+                <div>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">SERVICE DOMAIN</span>
+                    <h2 style="font-size: 19px;" id="serviceDetailTitle">Plumbing Services</h2>
+                </div>
+            </div>
+
+            <!-- Service Hero Banner -->
+            <div class="service-banner-hero">
+                <div class="service-hero-icon" id="serviceDetailIcon">🔧</div>
+                <div class="service-hero-text">
+                    <h1 id="serviceDetailBannerTitle">Choose Your Issue</h1>
+                    <p id="serviceDetailDesc">Select a common problem preset below or write a custom description.</p>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Common Problems in this Domain</h2>
+                <span class="section-link" onclick="window.AppEngine.selectProblemPreset('custom')">+ Custom Issue</span>
+            </div>
+
+            <!-- Problem Presets List -->
+            <div class="problem-presets-list" id="problemPresetsList">
+                <!-- Injected via script.js -->
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================================
+             VIEW: PROBLEM FORM & BOOK APPOINTMENT
+             =================================================================== -->
+        <section class="view-panel" id="view-problem-form">
+
+            <div class="back-header">
+                <button class="back-circle-btn" onclick="window.AppEngine.showView('view-service-detail')">
+                    ←
+                </button>
+                <div>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">STEP 2 OF 2</span>
+                    <h2 style="font-size: 19px;" id="problemFormHeading">Describe Problem & Book</h2>
+                </div>
+            </div>
+
+            <!-- Main Form Card -->
+            <div class="form-card">
+
+                <!-- Problem Title -->
+                <div class="form-group">
+                    <label class="form-label" for="problemTitleInput">
+                        <span>Selected Problem Type</span>
+                        <span class="req">*</span>
+                    </label>
+                    <input type="text" id="problemTitleInput" class="form-input" placeholder="e.g. Tap Leakage, Geyser repair...">
+                </div>
+
+                <!-- Main Problem Description -->
+                <div class="form-group">
+                    <label class="form-label" for="problemMainDescInput">
+                        <span>What is the main problem?</span>
+                        <span class="req">* Required</span>
+                    </label>
+                    <textarea id="problemMainDescInput" class="form-textarea" placeholder="Describe the specific problem in detail so the worker brings the correct replacement tools and parts... (e.g. Continuous drip under kitchen sink cabinet, low water pressure)"></textarea>
+                </div>
+
+                <!-- Urgency Selector -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>Urgency Level</span>
+                    </label>
+                    <div class="urgency-options">
+                        <button type="button" class="urgency-btn selected-normal" data-urgency="normal" onclick="window.AppEngine.setUrgency('normal')">
+                            <span>🟢 Normal</span>
+                            <span style="font-size: 10.5px; font-weight: normal;">Standard Slot</span>
+                        </button>
+                        <button type="button" class="urgency-btn" data-urgency="urgent" onclick="window.AppEngine.setUrgency('urgent')">
+                            <span>🟠 Urgent</span>
+                            <span style="font-size: 10.5px; font-weight: normal;">Within 2 hrs</span>
+                        </button>
+                        <button type="button" class="urgency-btn" data-urgency="emergency" onclick="window.AppEngine.setUrgency('emergency')">
+                            <span>🔴 Emergency</span>
+                            <span style="font-size: 10.5px; font-weight: normal;">Immediate</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preferred Time Slot -->
+                <div class="form-group">
+                    <label class="form-label" for="problemTimeSlotSelect">
+                        <span>Preferred Appointment Slot</span>
+                    </label>
+                    <select id="problemTimeSlotSelect" class="form-select">
+                        <option value="Immediate Dispatch (Next Available)">⚡ Immediate Dispatch (Next Available)</option>
+                        <option value="Today: Morning (9:00 AM - 12:00 PM)">Today: Morning (9:00 AM - 12:00 PM)</option>
+                        <option value="Today: Afternoon (12:00 PM - 4:00 PM)">Today: Afternoon (12:00 PM - 4:00 PM)</option>
+                        <option value="Today: Evening (4:00 PM - 8:00 PM)">Today: Evening (4:00 PM - 8:00 PM)</option>
+                        <option value="Tomorrow: Morning (9:00 AM - 1:00 PM)">Tomorrow: Morning (9:00 AM - 1:00 PM)</option>
+                    </select>
+                </div>
+
+                <!-- Location Box -->
+                <div class="resident-location-box">
+                    <div class="location-pin-icon">📍</div>
+                    <div class="location-text">
+                        <h4>Service Location (Your Registered Flat)</h4>
+                        <p id="formResidentLocationText">Tower A - 302 • Emerald Heights Residency</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Choose Domain Personnel Section -->
+            <div class="section-header">
+                <h2>Choose Domain Personnel</h2>
+                <span class="section-link">Sorted by Rating & Distance</span>
+            </div>
+
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;">
+                Select a verified community professional based on experience, rating, and availability:
+            </p>
+
+            <div class="workers-selection-list" id="workersSelectionList">
+                <!-- Injected via script.js -->
+            </div>
+
+            <!-- Submit Booking Button -->
+            <button class="btn-primary" onclick="window.AppEngine.submitServiceBooking()">
+                <span>Confirm & Book Appointment →</span>
+            </button>
+
+        </section>
+
+
+        <!-- ===================================================================
+             VIEW: EMERGENCY SOS & RADAR NAVIGATION MAP
+             =================================================================== -->
+        <section class="view-panel" id="view-emergency-radar">
+
+            <div class="back-header">
+                <button class="back-circle-btn" onclick="window.AppEngine.showView('view-home')">
+                    ←
+                </button>
+                <div>
+                    <span style="font-size: 12px; color: var(--emergency); font-weight: 700;">LIVE SOS TRACKER</span>
+                    <h2 style="font-size: 19px; color: var(--emergency);">Emergency Navigation System</h2>
+                </div>
+            </div>
+
+            <!-- Radar HUD Card -->
+            <div class="radar-hud-card">
+                <div class="radar-hud-header">
+                    <div class="radar-hud-title">
+                        <div class="radar-beacon-indicator"></div>
+                        <span>PROXIMITY RADAR: SCANNING NEARBY ON-DUTY PROS</span>
+                    </div>
+                    <span style="font-size: 11px; color: #94a3b8;">GPS LIVE</span>
+                </div>
+
+                <!-- Interactive Leaflet Map Container -->
+                <div class="map-container" id="emergencyMap"></div>
+
+                <!-- Nearest Professional Callout -->
+                <div class="nearest-worker-callout" id="nearestWorkerCallout">
+                    <div class="nearest-worker-avatar">👨‍🔧</div>
+                    <div class="nearest-worker-info">
+                        <h4>Ramesh Sharma (Plumbing Specialist)</h4>
+                        <p>📍 0.3 km away • +91 98450 11223</p>
+                    </div>
+                    <div class="eta-pill">ETA ~4m</div>
+                </div>
+            </div>
+
+            <div style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: var(--radius-md); padding: 14px; margin-bottom: 20px; font-size: 13px; color: #9f1239;">
+                <strong>⚠️ Emergency Dispatch Notice:</strong> Triggering SOS immediately alerts the nearest on-duty professional, the community gate security, and society president.
+            </div>
+
+            <!-- 1-Click SOS Dispatch Button -->
+            <button class="btn-emergency-action" onclick="window.AppEngine.dispatchInstantEmergencySOS()">
+                <span style="font-size: 20px;">🚨</span>
+                <span>DISPATCH NEAREST PROFESSIONAL IMMEDIATELY (SOS)</span>
+            </button>
+
+        </section>
+
+
+        <!-- ===================================================================
+             VIEW: WORKER / PROFESSIONAL PORTAL
+             =================================================================== -->
+        <section class="view-panel" id="view-worker">
+            <div id="workerApprovalBanner"></div>
+
+            <!-- Worker Profile Banner -->
+            <div class="worker-profile-hero">
+                <div class="worker-hero-top">
+                    <div class="worker-hero-user">
+                        <div class="worker-hero-avatar" id="workerHeroAvatar">👨‍🔧</div>
+                        <div>
+                            <h2 id="workerHeroName">Ramesh Sharma</h2>
+                            <p id="workerHeroDomain">Plumbing Specialist • 9 yrs exp</p>
+                        </div>
+                    </div>
+
+                    <div class="online-toggle-switch" onclick="window.AppEngine.toggleWorkerOnlineStatus()">
+                        <div class="switch-dot"></div>
+                        <span id="workerOnlineText">Online</span>
+                    </div>
+                </div>
+
+                <div class="worker-stats-grid">
+                    <div class="worker-stat-box">
+                        <div class="val" id="workerStatRating">★ 4.9</div>
+                        <div class="lbl">Rating (142 reviews)</div>
+                    </div>
+                    <div class="worker-stat-box">
+                        <div class="val" id="workerStatJobs">142</div>
+                        <div class="lbl">Jobs Completed</div>
+                    </div>
+                    <div class="worker-stat-box">
+                        <div class="val" id="workerStatEarnings">₹250/hr</div>
+                        <div class="lbl">Base Labor Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worker Controls Row -->
+            <div style="display: flex; gap: 10px; margin-bottom: 22px;">
+                <button class="btn-secondary" style="flex: 1;" onclick="window.AppEngine.openWorkerProfileEditor()">
+                    ✏️ Edit Expertise & Rates
+                </button>
+                <button class="btn-secondary" style="flex: 1;" onclick="window.AppEngine.logout()">
+                    🚪 Log out
+                </button>
+            </div>
+
+            <div class="section-header">
+                <h2>Incoming Service Requests & Active Jobs</h2>
+                <span class="section-link" onclick="window.AppEngine.renderWorkerPortal()">Refresh</span>
+            </div>
+
+            <!-- Worker Job Cards List -->
+            <div id="workerJobsList">
+                <!-- Injected via script.js -->
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================================
+             VIEW: ADMIN DASHBOARD (PRESIDENT & VICE PRESIDENT)
+             =================================================================== -->
+        <section class="view-panel" id="view-admin">
+
+            <!-- Admin Banner -->
+            <div class="admin-hero-banner">
+                <div class="admin-hero-left">
+                    <span style="background: rgba(255, 255, 255, 0.15); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">
+                        COMMUNITY GOVERNANCE
+                    </span>
+                    <h1 style="margin-top: 6px;">Emerald Heights Residency</h1>
+                    <p>Community Service & Maintenance Oversight Registry</p>
+                    <div class="society-reps">
+                        <span>President: <strong id="adminPresidentName">Dr. Arvind Menon</strong></span>
+                        <span>Vice President: <strong id="adminVPName">Mrs. Shobha Roy</strong></span>
+                    </div>
+                </div>
+
+                <button class="btn-secondary" style="background: rgba(255, 255, 255, 0.15); color: white; border: 1px solid rgba(255, 255, 255, 0.3);" onclick="window.AppEngine.logout()">
+                    🚪 Log out
+                </button>
+            </div>
+
+            <!-- KPI Metric Cards -->
+            <div class="admin-kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon-box" style="background: var(--primary-light); color: var(--primary);">📋</div>
+                    <div class="kpi-text">
+                        <h3 id="kpiTotalRequests">0</h3>
+                        <p>Total Requests</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon-box" style="background: var(--warning-light); color: var(--warning);">⏳</div>
+                    <div class="kpi-text">
+                        <h3 id="kpiActiveRequests">0</h3>
+                        <p>Active / In Progress</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon-box" style="background: var(--success-light); color: var(--success);">✅</div>
+                    <div class="kpi-text">
+                        <h3 id="kpiCompletedRequests">0</h3>
+                        <p>Resolved & Closed</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon-box" style="background: #fef3c7; color: #92400e;">⭐</div>
+                    <div class="kpi-text">
+                        <h3 id="kpiAvgRating">★ 4.9</h3>
+                        <p>Resident Satisfaction</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon-box" style="background: var(--emergency-light); color: var(--emergency);">🚨</div>
+                    <div class="kpi-text">
+                        <h3 id="kpiEmergencyCount">0</h3>
+                        <p>SOS Dispatches</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header"><h2>Worker Applications</h2></div>
+            <div id="adminApplications" style="margin-bottom:20px;"></div>
+
+            <!-- Admin Ledger Table Section -->
+            <div class="section-header">
+                <h2>Community Service Ledger (Which Flat asked what request & Worker attended)</h2>
+            </div>
+
+            <!-- Admin Controls -->
+            <div class="admin-controls-bar">
+                <input type="text" id="adminSearchInput" class="admin-search-input" placeholder="Search by Flat No, Resident, Worker, or Issue...">
+
+                <div style="display: flex; gap: 8px;">
+                    <select id="adminFilterStatus" class="admin-filter-select">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="accepted">Accepted</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                    <select id="adminFilterDomain" class="admin-filter-select">
+                        <option value="all">All Domains</option>
+                        <option value="plumbing">Plumbing</option>
+                        <option value="electrician">Electrician</option>
+                        <option value="cleaner">Cleaner</option>
+                        <option value="gardener">Gardener</option>
+                        <option value="pharmaceutical">Pharmacy</option>
+                        <option value="painter">Painter</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ledger Table -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Req ID</th>
+                            <th>Flat & Resident</th>
+                            <th>Service Category</th>
+                            <th>Problem Details</th>
+                            <th>Attending Worker</th>
+                            <th>Status</th>
+                            <th>Payment & Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminLedgerTableBody">
+                        <!-- Injected via script.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Verified Worker Personnel Directory -->
+            <div class="section-header">
+                <h2>Community Professionals Directory</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 20px;" id="adminWorkersDirectory">
+                <!-- Injected via script.js -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Resident Mode) -->
+    <nav class="bottom-nav" id="bottomNavBar">
+        <button class="nav-tab-btn active" data-target-view="view-home" onclick="window.AppEngine.showView('view-home')">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </button>
+        <button class="nav-tab-btn" data-target-view="view-emergency-radar" onclick="window.AppEngine.openEmergencyRadar()">
+            <span class="nav-icon">🚨</span>
+            <span>Emergency</span>
+        </button>
+        <button class="nav-tab-btn" data-target-view="view-worker" onclick="window.AppEngine.switchRole('worker')">
+            <span class="nav-icon">👷</span>
+            <span>Worker Portal</span>
+        </button>
+        <button class="nav-tab-btn" data-target-view="view-admin" onclick="window.AppEngine.switchRole('admin')">
+            <span class="nav-icon">🏛️</span>
+            <span>President</span>
+        </button>
+    </nav>
+
+
+    <!-- ===================================================================
+         MODALS CONTAINER
+         =================================================================== -->
+
+    <!-- 1. Authentication Modal: login, resident sign-up (OTP), worker application, account -->
+    <div class="modal-overlay" id="modalAuth">
+        <div class="modal-content-card">
+            <button class="modal-close-btn" onclick="window.AppEngine.closeModal('modalAuth')">✕</button>
+
+            <!-- Login (residents, workers, admin) -->
+            <div class="auth-step-panel" id="step-login">
+                <div class="modal-header-icon">👋</div>
+                <h3 class="modal-title">Login</h3>
+                <p class="modal-subtitle">Residents, professionals and society admin log in here.</p>
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="authLoginUsername" class="form-input" autocomplete="username" placeholder="e.g. pooja_a302">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="authLoginPassword" class="form-input" autocomplete="current-password">
+                </div>
+                <button class="btn-primary" onclick="window.AppEngine.handleReturningLogin()">Login →</button>
+                <div class="auth-demo-box">
+                    <strong>Demo accounts (seed data):</strong>
+                    <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                        <button class="btn-secondary" style="padding:5px 10px; font-size:11px;" onclick="window.AppEngine.quickLoginDemoUser('pooja_a302','password123')">Resident</button>
+                        <button class="btn-secondary" style="padding:5px 10px; font-size:11px;" onclick="window.AppEngine.quickLoginDemoUser('plumb_1','worker123')">Worker</button>
+                        <button class="btn-secondary" style="padding:5px 10px; font-size:11px;" onclick="window.AppEngine.quickLoginDemoUser('president','admin123')">Admin</button>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top:15px; font-size:13px; line-height:2;">
+                    New resident? <a href="javascript:void(0)" onclick="window.AppEngine.showAuthStep('step-first-time')" class="auth-link">Register here</a><br>
+                    Professional? <a href="javascript:void(0)" onclick="window.AppEngine.showAuthStep('step-worker-apply')" class="auth-link">Apply for work</a>
+                </div>
+            </div>
+
+            <!-- Resident registration step 1 -->
+            <div class="auth-step-panel" id="step-first-time" style="display:none;">
+                <div class="modal-header-icon">📋</div>
+                <h3 class="modal-title">Resident Registration</h3>
+                <p class="modal-subtitle">First-time onboarding for Emerald Heights residents.</p>
+                <div class="form-group"><label class="form-label">Full Name <span class="req">*</span></label>
+                    <input type="text" id="authRegName" class="form-input" placeholder="e.g. Neeraj Kumar"></div>
+                <div class="form-group"><label class="form-label">Mobile Number <span class="req">*</span></label>
+                    <input type="tel" id="authRegPhone" class="form-input" placeholder="+91 98765 00001"></div>
+                <div class="form-group"><label class="form-label">Email ID</label>
+                    <input type="email" id="authRegEmail" class="form-input" placeholder="you@example.com"></div>
+                <div class="form-group"><label class="form-label">Flat No. <span class="req">*</span></label>
+                    <input type="text" id="authRegFlat" class="form-input" placeholder="e.g. Tower C - 504"></div>
+                <div class="form-group"><label class="form-label">Address / Tower Details</label>
+                    <input type="text" id="authRegAddress" class="form-input" placeholder="Emerald Heights, 5th Floor, Tower C"></div>
+                <button class="btn-primary" onclick="window.AppEngine.sendOnboardingOtp()" style="margin-top:15px;">Send Verification OTP →</button>
+                <div style="text-align:center; margin-top:15px; font-size:13px;">
+                    Already registered? <a href="javascript:void(0)" onclick="window.AppEngine.showAuthStep('step-login')" class="auth-link">Login</a>
+                </div>
+            </div>
+
+            <!-- Resident registration step 2 -->
+            <div class="auth-step-panel" id="step-otp" style="display:none;">
+                <div class="modal-header-icon">🔐</div>
+                <h3 class="modal-title">Enter Verification OTP</h3>
+                <p class="modal-subtitle">We sent a 6-digit OTP to your mobile number.</p>
+                <div class="otp-demo-helper" id="demoOtpBox" style="display:none;">
+                    <span>Test OTP (demo mode): <strong id="demoOtpDisplay"></strong></span>
+                    <button type="button" onclick="window.AppEngine.fillDemoOtp()">Auto-Fill OTP</button>
+                </div>
+                <div class="otp-inputs-row">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp1">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp2">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp3">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp4">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp5">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otp6">
+                </div>
+                <button class="btn-primary" onclick="window.AppEngine.verifyOtpAndProceed()">Verify & Continue →</button>
+                <div style="text-align:center; margin-top:14px; font-size:12.5px; color:var(--text-muted);">
+                    Didn't receive? <a href="javascript:void(0)" onclick="window.AppEngine.sendOnboardingOtp()" class="auth-link">Resend Code</a>
+                </div>
+            </div>
+
+            <!-- Resident registration step 3 -->
+            <div class="auth-step-panel" id="step-credentials" style="display:none;">
+                <div class="modal-header-icon">🔑</div>
+                <h3 class="modal-title">Create Your Login</h3>
+                <p class="modal-subtitle">Choose a username and password for future visits.</p>
+                <div class="form-group"><label class="form-label">Username <span class="req">*</span></label>
+                    <input type="text" id="authNewUsername" class="form-input" autocomplete="username" placeholder="letters, numbers, underscore"></div>
+                <div class="form-group"><label class="form-label">Password <span class="req">*</span></label>
+                    <input type="password" id="authNewPassword" class="form-input" autocomplete="new-password" placeholder="Minimum 6 characters"></div>
+                <button class="btn-primary" onclick="window.AppEngine.finalizeAccountCreation()" style="margin-top:15px;">Complete Setup →</button>
+            </div>
+
+            <!-- Worker application -->
+            <div class="auth-step-panel" id="step-worker-apply" style="display:none;">
+                <div class="modal-header-icon">👷</div>
+                <h3 class="modal-title">Apply for Work</h3>
+                <p class="modal-subtitle">Join as a community professional. The society admin reviews every application before you can take jobs.</p>
+                <div class="form-group"><label class="form-label">Full Name <span class="req">*</span></label>
+                    <input type="text" id="wapName" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Mobile Number <span class="req">*</span></label>
+                    <input type="tel" id="wapPhone" class="form-input" placeholder="+91 98450 00000"></div>
+                <div class="form-group"><label class="form-label">Email ID</label>
+                    <input type="email" id="wapEmail" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Service Category <span class="req">*</span></label>
+                    <select id="wapDomain" class="form-select"></select></div>
+                <div style="display:flex; gap:10px;">
+                    <div class="form-group" style="flex:1;"><label class="form-label">Experience (yrs)</label>
+                        <input type="number" id="wapExp" class="form-input" min="0" max="50" value="1"></div>
+                    <div class="form-group" style="flex:1;"><label class="form-label">Rate (₹/hr)</label>
+                        <input type="number" id="wapRate" class="form-input" min="50" max="5000" value="200"></div>
+                </div>
+                <div class="form-group"><label class="form-label">About your work</label>
+                    <textarea id="wapBio" class="form-textarea" style="min-height:70px;" placeholder="Skills, past work, tools you carry..."></textarea></div>
+                <div class="form-group"><label class="form-label">Certifications (comma separated)</label>
+                    <input type="text" id="wapCerts" class="form-input" placeholder="e.g. ITI Electrician, NSDC Level 3"></div>
+                <div style="display:flex; gap:10px;">
+                    <div class="form-group" style="flex:1;"><label class="form-label">Username <span class="req">*</span></label>
+                        <input type="text" id="wapUser" class="form-input" autocomplete="username"></div>
+                    <div class="form-group" style="flex:1;"><label class="form-label">Password <span class="req">*</span></label>
+                        <input type="password" id="wapPass" class="form-input" autocomplete="new-password" placeholder="Min 6 chars"></div>
+                </div>
+                <button class="btn-primary" onclick="window.AppEngine.submitWorkerApplication()" style="margin-top:10px;">Submit Application →</button>
+                <div style="text-align:center; margin-top:15px; font-size:13px;">
+                    Already applied? <a href="javascript:void(0)" onclick="window.AppEngine.showAuthStep('step-login')" class="auth-link">Login</a>
+                </div>
+            </div>
+
+            <!-- Account (logged in) -->
+            <div class="auth-step-panel" id="step-account" style="display:none;">
+                <div class="modal-header-icon">👤</div>
+                <h3 class="modal-title" id="accountName">Account</h3>
+                <p class="modal-subtitle" id="accountMeta"></p>
+                <button class="btn-secondary" style="width:100%;" onclick="window.AppEngine.logout()">Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Worker Profile Editor Modal -->
+    <div class="modal-overlay" id="modalWorkerProfile">
+        <div class="modal-content-card">
+            <button class="modal-close-btn" onclick="window.AppEngine.closeModal('modalWorkerProfile')">✕</button>
+
+            <div class="modal-header-icon">👷</div>
+            <h3 class="modal-title">Worker Profile Settings</h3>
+            <p class="modal-subtitle">Update your domain expertise, experience, and rates.</p>
+
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="workerEditName" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Field of Expertise</label>
+                <select id="workerEditDomain" class="form-select" disabled title="Category is fixed after approval">
+                    <option value="plumbing">Plumbing Services</option>
+                    <option value="electrician">Electrician & Wiring</option>
+                    <option value="cleaner">Cleaner & Housekeeping</option>
+                    <option value="gardener">Gardener & Plant Care</option>
+                    <option value="pharmaceutical">Pharmaceutical Shop</option>
+                    <option value="painter">Painter & Wall Care</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Years of Experience</label>
+                <input type="number" id="workerEditExp" class="form-input" min="1" max="40">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Base Hourly Rate (₹)</label>
+                <input type="number" id="workerEditRate" class="form-input" min="50" max="2000">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Bio & Certifications</label>
+                <textarea id="workerEditBio" class="form-textarea"></textarea>
+            </div>
+
+            <button class="btn-primary" onclick="window.AppEngine.saveWorkerProfile()">
+                Save Profile Changes →
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 3. Worker Job Completion & Bill Submission Modal -->
+    <div class="modal-overlay" id="modalWorkerComplete">
+        <div class="modal-content-card">
+            <button class="modal-close-btn" onclick="window.AppEngine.closeModal('modalWorkerComplete')">✕</button>
+
+            <div class="modal-header-icon">🧾</div>
+            <h3 class="modal-title">Generate Service Invoice</h3>
+            <p class="modal-subtitle">Submit labor charges and any replacement parts used.</p>
+
+            <div class="form-group">
+                <label class="form-label">Labor Charge (₹)</label>
+                <input type="number" id="billLaborCost" class="form-input" value="250">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Material / Spare Parts Cost (₹)</label>
+                <input type="number" id="billPartsCost" class="form-input" value="0">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description of Spare Parts Used</label>
+                <input type="text" id="billPartsDesc" class="form-input" placeholder="e.g. Teflon Tape, 16A MCB Fuse, Washers">
+            </div>
+
+            <div style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-md); font-size: 12.5px; margin-bottom: 16px; color: var(--text-muted);">
+                ✨ Society Subsidy of ₹50 will be auto-deducted for resident benefit.
+            </div>
+
+            <button class="btn-primary" onclick="window.AppEngine.submitWorkerBill()">
+                Confirm Work Done & Send Bill →
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 4. Resident Post-Service Rating Modal -->
+    <div class="modal-overlay" id="modalRating">
+        <div class="modal-content-card">
+            <button class="modal-close-btn" onclick="window.AppEngine.closeModal('modalRating')">✕</button>
+
+            <div class="modal-header-icon">⭐</div>
+            <h3 class="modal-title">Rate Completed Service</h3>
+            <p class="modal-subtitle" id="ratingWorkerTarget">Rating for Ramesh Sharma</p>
+
+            <div class="star-rating-box">
+                <span data-val="1" class="active" onclick="window.AppEngine.updateStarDisplay(1)">★</span>
+                <span data-val="2" class="active" onclick="window.AppEngine.updateStarDisplay(2)">★</span>
+                <span data-val="3" class="active" onclick="window.AppEngine.updateStarDisplay(3)">★</span>
+                <span data-val="4" class="active" onclick="window.AppEngine.updateStarDisplay(4)">★</span>
+                <span data-val="5" class="active" onclick="window.AppEngine.updateStarDisplay(5)">★</span>
+            </div>
+
+            <div class="rating-tag-pills">
+                <div class="rating-pill-opt" data-tag="Punctual" onclick="window.AppEngine.toggleRatingTag('Punctual')">⏱️ Punctual</div>
+                <div class="rating-pill-opt" data-tag="Expert Fix" onclick="window.AppEngine.toggleRatingTag('Expert Fix')">🛠️ Expert Fix</div>
+                <div class="rating-pill-opt" data-tag="Neat & Clean" onclick="window.AppEngine.toggleRatingTag('Neat & Clean')">🧹 Neat & Clean</div>
+                <div class="rating-pill-opt" data-tag="Polite" onclick="window.AppEngine.toggleRatingTag('Polite')">🤝 Polite</div>
+                <div class="rating-pill-opt" data-tag="Fair Pricing" onclick="window.AppEngine.toggleRatingTag('Fair Pricing')">💰 Fair Pricing</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Write Feedback for Worker & Society</label>
+                <textarea id="ratingFeedbackText" class="form-textarea" placeholder="Share how the worker resolved your issue..."></textarea>
+            </div>
+
+            <button class="btn-primary" onclick="window.AppEngine.submitResidentRating()">
+                Submit Review & Continue to Payment →
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 5. Resident Payment Portal Modal -->
+    <div class="modal-overlay" id="modalPayment">
+        <div class="modal-content-card">
+            <button class="modal-close-btn" onclick="window.AppEngine.closeModal('modalPayment')">✕</button>
+
+            <div class="modal-header-icon">💳</div>
+            <h3 class="modal-title">Society Payment Portal</h3>
+            <p class="modal-subtitle">Secure settlement for completed service.</p>
+
+            <!-- Invoice Breakdown -->
+            <div class="invoice-summary-card">
+                <div class="invoice-row"><span>Labor Base Fee:</span> <strong id="payInvBase">₹250</strong></div>
+                <div class="invoice-row"><span>Spares & Materials:</span> <strong id="payInvParts">₹0</strong></div>
+                <div class="invoice-row"><span>Society Discount/Subsidy:</span> <strong style="color: var(--success);" id="payInvSubsidy">-₹50</strong></div>
+                <div class="invoice-row"><span>GST / Maintenance Tax (12%):</span> <strong id="payInvTax">₹30</strong></div>
+                <div class="invoice-row total-row"><span>Total Payable:</span> <strong id="payInvTotal">₹230</strong></div>
+            </div>
+
+            <!-- Payment Method Tabs -->
+            <div class="payment-tabs">
+                <button class="payment-tab-btn active" data-tab="upi" onclick="window.AppEngine.switchPaymentTab('upi')">
+                    <span>📱</span>
+                    <span>UPI / QR</span>
+                </button>
+                <button class="payment-tab-btn" data-tab="card" onclick="window.AppEngine.switchPaymentTab('card')">
+                    <span>💳</span>
+                    <span>Card</span>
+                </button>
+                <button class="payment-tab-btn" data-tab="net" onclick="window.AppEngine.switchPaymentTab('net')">
+                    <span>🏛️</span>
+                    <span>Net Banking</span>
+                </button>
+                <button class="payment-tab-btn" data-tab="cash" onclick="window.AppEngine.switchPaymentTab('cash')">
+                    <span>💵</span>
+                    <span>Cash</span>
+                </button>
+            </div>
+
+            <!-- UPI Content -->
+            <div id="payTabContentUPI">
+                <div class="qr-code-box">
+                    <div class="qr-code-img">
+                        <div style="font-family: monospace; font-size: 10px; line-height: 1.2; letter-spacing: 1px; color: #1e293b;">
+                            █▀▀▀▀▀█ ▄█▄ █▀▀▀▀▀█<br>
+                            █ ███ █ ▄▀  █ ███ █<br>
+                            █ ▀▀▀ █ █ █ █ ▀▀▀ █<br>
+                            ▀▀▀▀▀▀▀ █ █ ▀▀▀▀▀▀▀<br>
+                            ██▄▀▄▄▀ ▀▄█ ▄▀▄▀██▀<br>
+                            █▀▀▀▀▀█ ▀▄▀ █ █ █▀█<br>
+                            █ ███ █ ▄▀▄ █▄█ █▀█<br>
+                            █ ▀▀▀ █ █ █ ▄ ▄▀█▄█<br>
+                            ▀▀▀▀▀▀▀ ▀   ▀ ▀  ▀▀
+                        </div>
+                    </div>
+                    <p style="font-size: 12px; font-weight: 700;">Scan QR with any UPI App</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">GPay • PhonePe • Paytm • BHIM</p>
+                </div>
+            </div>
+
+            <!-- Card Content -->
+            <div id="payTabContentCard" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Card Number</label>
+                    <input type="text" class="form-input" placeholder="4532 •••• •••• 8920">
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Valid Thru</label>
+                        <input type="text" class="form-input" placeholder="MM/YY">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">CVV</label>
+                        <input type="password" class="form-input" placeholder="•••">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Banking Content -->
+            <div id="payTabContentNet" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Select Bank</label>
+                    <select class="form-select">
+                        <option>HDFC Bank</option>
+                        <option>State Bank of India</option>
+                        <option>ICICI Bank</option>
+                        <option>Axis Bank</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Cash Content -->
+            <div id="payTabContentCash" style="display: none;">
+                <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px; border-radius: var(--radius-md); font-size: 12.5px; color: #166534; margin-bottom: 14px;">
+                    💵 Pay exact cash directly to the worker. The digital receipt will be automatically generated.
+                </div>
+            </div>
+
+            <div class="demo-note">Demo mode: no real payment gateway is connected, so no money is charged.</div>
+            <button class="btn-primary" id="btnExecutePayment" onclick="window.AppEngine.executePayment()">
+                Pay & Generate Official Receipt →
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 6. Official Society Payment Receipt Modal -->
+    <div class="modal-overlay" id="modalInvoiceReceipt">
+        <div class="modal-content-card">
+            <button class="modal-close-btn" onclick="window.AppEngine.closeModal('modalInvoiceReceipt')">✕</button>
+            <div id="invoiceReceiptContent">
+                <!-- Injected via script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS for Emergency Radar Map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Seed Data & Application Engine -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
